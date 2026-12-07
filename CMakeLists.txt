@@ -338,7 +338,10 @@ set(G_INDEX_PTS_SOURCE_FILES
 
 include(ConfigSRIBenchmark)
 
-find_library(GFLAGS_LIB gflags REQUIRED)
+if (NOT TARGET gflags)
+    include(ConfigGFlags)
+endif ()
+set(GFLAGS_LIB gflags::gflags)
 find_package(Threads)
 
 add_executable(bm_build_items bench/bm_build_items.cpp ${G_INDEX_PTS_SOURCE_FILES})
