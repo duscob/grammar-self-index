@@ -33,10 +33,7 @@ include(ConfigSafeGuards)
 
 
 # Setup dependencies
-find_package(sdsl 3.0)
-if (NOT sdsl_FOUND)
-    include(ConfigSDSL)
-endif ()
+include(ConfigSDSL)
 
 find_library(CDS_LIB cds)
 if (NOT CDS_LIB)
