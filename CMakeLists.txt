@@ -349,3 +349,9 @@ target_link_libraries(bm_build_items "${GFLAGS_LIB};${LIBS}")
 
 add_executable(bm_locate bench/bm_locate.cpp ${G_INDEX_PTS_SOURCE_FILES})
 target_link_libraries(bm_locate "${GFLAGS_LIB};${LIBS}")
+
+# libcds comes from an ExternalProject when not installed: its headers must exist before these compile.
+if (TARGET cds)
+    add_dependencies(bm_build_items cds)
+    add_dependencies(bm_locate cds)
+endif ()
