@@ -33,10 +33,7 @@ include(ConfigSafeGuards)
 
 
 # Setup dependencies
-find_package(sdsl 3.0)
-if (NOT sdsl_FOUND)
-    include(ConfigSDSL)
-endif ()
+include(ConfigSDSL)
 
 find_library(CDS_LIB cds)
 if (NOT CDS_LIB)
@@ -45,9 +42,8 @@ if (NOT CDS_LIB)
 endif ()
 set(LIBS ${LIBS} ${CDS_LIB})
 
-find_package(benchmark 1.6)
-if (NOT benchmark_FOUND)
-    include(ConfigGBench)
+if (NOT TARGET benchmark)
+    include(ConfigGBenchmark)
 endif ()
 list(APPEND LIBS benchmark::benchmark benchmark::benchmark_main)
 
@@ -342,7 +338,10 @@ set(G_INDEX_PTS_SOURCE_FILES
 
 include(ConfigSRIBenchmark)
 
-find_library(GFLAGS_LIB gflags REQUIRED)
+if (NOT TARGET gflags)
+    include(ConfigGFlags)
+endif ()
+set(GFLAGS_LIB gflags::gflags)
 find_package(Threads)
 
 add_executable(bm_build_items bench/bm_build_items.cpp ${G_INDEX_PTS_SOURCE_FILES})
@@ -350,3 +349,9 @@ target_link_libraries(bm_build_items "${GFLAGS_LIB};${LIBS}")
 
 add_executable(bm_locate bench/bm_locate.cpp ${G_INDEX_PTS_SOURCE_FILES})
 target_link_libraries(bm_locate "${GFLAGS_LIB};${LIBS}")
+
+# libcds comes from an ExternalProject when not installed: its headers must exist before these compile.
+if (TARGET cds)
+    add_dependencies(bm_build_items cds)
+    add_dependencies(bm_locate cds)
+endif ()
