@@ -42,9 +42,8 @@ if (NOT CDS_LIB)
 endif ()
 set(LIBS ${LIBS} ${CDS_LIB})
 
-find_package(benchmark 1.6)
-if (NOT benchmark_FOUND)
-    include(ConfigGBench)
+if (NOT TARGET benchmark)
+    include(ConfigGBenchmark)
 endif ()
 list(APPEND LIBS benchmark::benchmark benchmark::benchmark_main)
 
